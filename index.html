@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Factory | IIoT Predictive Maintenance</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid #334155;
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    h1 { margin: 0; font-size: 1.75rem; }
+    p.subtitle { color: #94a3b8; margin: 0.25rem 0 0; }
+    .widget-card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .widget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .status-badge {
+      background-color: #065f46;
+      color: #34d399;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .metric {
+      background-color: #0f172a;
+      padding: 1rem;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .metric-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; }
+    .metric-value { font-size: 1.5rem; font-weight: bold; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Factory Predictive Maintenance</h1>
+      <p class="subtitle">AWS Cloud &amp; Industrial IoT Architecture Portfolio</p>
+    </header>
+
+    <!-- Placeholder Plant Line-1 Status Widget -->
+    <section class="widget-card" id="line-1-widget">
+      <div class="widget-header">
+        <h2 style="margin: 0; font-size: 1.25rem;">Plant Line-1 Status</h2>
+        <span class="status-badge" id="line-status">OPERATIONAL (PLACEHOLDER)</span>
+      </div>
+      <p style="color: #cbd5e1; font-size: 0.9rem;">
+        Live PLC &amp; sensor telemetry will populate here once connected to the API Gateway endpoint.
+      </p>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-label">Motor Temp</div>
+          <div class="metric-value" id="temp-val">-- °C</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Vibration</div>
+          <div class="metric-value" id="vib-val">-- mm/s</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Cycle Rate</div>
+          <div class="metric-value" id="cycle-val">-- UPH</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
