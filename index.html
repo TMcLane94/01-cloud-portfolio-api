@@ -12,15 +12,8 @@
       margin: 0;
       padding: 2rem;
     }
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    header {
-      border-bottom: 1px solid #334155;
-      padding-bottom: 1rem;
-      margin-bottom: 2rem;
-    }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { border-bottom: 1px solid #334155; padding-bottom: 1rem; margin-bottom: 2rem; }
     h1 { margin: 0; font-size: 1.75rem; }
     p.subtitle { color: #94a3b8; margin: 0.25rem 0 0; }
     .widget-card {
@@ -45,7 +38,7 @@
     }
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -56,7 +49,7 @@
       text-align: center;
     }
     .metric-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; }
-    .metric-value { font-size: 1.5rem; font-weight: bold; margin-top: 0.25rem; }
+    .metric-value { font-size: 1.35rem; font-weight: bold; margin-top: 0.25rem; }
   </style>
 </head>
 <body>
@@ -66,14 +59,13 @@
       <p class="subtitle">AWS Cloud &amp; Industrial IoT Architecture Portfolio</p>
     </header>
 
-    <!-- Placeholder Plant Line-1 Status Widget -->
     <section class="widget-card" id="line-1-widget">
       <div class="widget-header">
-        <h2 style="margin: 0; font-size: 1.25rem;">Plant Line-1 Status</h2>
-        <span class="status-badge" id="line-status">OPERATIONAL (PLACEHOLDER)</span>
+        <h2 style="margin: 0; font-size: 1.25rem;">Plant Line-1 Status (<span id="asset-name">CNC-MILL-01</span>)</h2>
+        <span class="status-badge" id="line-status">CONNECTING...</span>
       </div>
       <p style="color: #cbd5e1; font-size: 0.9rem;">
-        Live PLC &amp; sensor telemetry will populate here once connected to the API Gateway endpoint.
+        Live DynamoDB asset telemetry served via API Gateway HTTP API &amp; Python 3.12 Lambda.
       </p>
       <div class="metrics-grid">
         <div class="metric">
@@ -88,8 +80,39 @@
           <div class="metric-label">Cycle Rate</div>
           <div class="metric-value" id="cycle-val">-- UPH</div>
         </div>
+        <div class="metric">
+          <div class="metric-label">API Views</div>
+          <div class="metric-value" id="views-val">--</div>
+        </div>
       </div>
     </section>
   </div>
+
+  <script>
+    const API_URL = "https://79wzggn5ce.execute-api.us-east-1.amazonaws.com/status";
+
+    async function loadPlantStatus() {
+      const badge = document.getElementById("line-status");
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+
+        document.getElementById("asset-name").textContent = data.asset_id;
+        badge.textContent = data.status;
+        document.getElementById("temp-val").textContent = `${data.motor_temp_c} °C`;
+        document.getElementById("vib-val").textContent = `${data.vibration_mms} mm/s`;
+        document.getElementById("cycle-val").textContent = `${data.cycle_rate_uph} UPH`;
+        document.getElementById("views-val").textContent = data.view_count;
+      } catch (err) {
+        console.error("Telemetry fetch failed:", err);
+        badge.textContent = "API ERROR";
+        badge.style.backgroundColor = "#7f1d1d";
+        badge.style.color = "#fca5a5";
+      }
+    }
+
+    loadPlantStatus();
+  </script>
 </body>
 </html>
