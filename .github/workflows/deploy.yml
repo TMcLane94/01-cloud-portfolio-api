@@ -1,0 +1,41 @@
+name: Deploy Smart Factory Command Center
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write   # Required for AWS OIDC authentication
+  contents: read    # Required to check out your repository code
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Sync frontend to private S3 bucket
+        run: |
+          aws s3 sync ./frontend s3://${{ secrets.S3_BUCKET_NAME }} --delete
+
+      - name: Invalidate CloudFront edge cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/index.html"
+
+      - name: Package and deploy Lambda function
+        run: |
+          cd backend
+          zip function.zip lambda_function.py
+          aws lambda update-function-code \
+            --function-name getPlantLineStatus \
+            --zip-file fileb://function.zip
